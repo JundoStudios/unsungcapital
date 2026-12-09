@@ -12,7 +12,7 @@ const sections = {
     heading: ["Philosophy"],
     opus: "Opus No. 2 / Perspective",
     art: "Ellipses share a center and trace a circular envelope.",
-    description: "We pay close attention, revise our assumptions as we learn, and let time test our judgment.",
+    description: "We pay close attention, revise our assumptions as we learn, and let time test our judgment. We appreciate founders who shepherd technology to create better technology.",
   },
   mandate: {
     heading: ["Mandate"],
