@@ -4,7 +4,7 @@ export const config = {
   portfolioStats: {
     investmentCount: null,
     categories: ["Fintech", "Consumer AI", "Real estate", "Deep Tech", "AgeTech"],
-    averageInvestmentUsd: null,
+    investmentRangeUsd: [50_000, 100_000],
   },
   holdings: [],
 };
