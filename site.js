@@ -72,6 +72,7 @@ function render(section) {
   currentSection = section;
   heading.textContent = data.heading[0];
   if (data.heading.length === 2) heading.append(document.createElement("br"), data.heading[1]);
+  document.querySelector("#prior-investments").hidden = section !== "holdings";
   details.replaceChildren();
   details.hidden = true;
   description.hidden = section === "holdings";
