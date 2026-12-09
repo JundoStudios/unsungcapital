@@ -19,7 +19,7 @@ const sections = {
     opus: "Opus No. 3 / Measure",
     art: "Nested squares turn through forty-five degrees.",
     description: "We invest for the long term in businesses that shape how people live. We look for products and services that change consumer habits and can become part of the infrastructure of daily life.",
-    followUp: "In a post-abundance world, as people and technology co-evolve, the question of what to work toward may grow more important. We’re drawn to businesses that give people a meaningful way to contribute. The purpose they make tangible can become a Schelling point, giving people a shared aim they can act on without prior agreement.",
+    followUp: "In a post-abundance world, as people and technology co-evolve, the question of what to work toward may grow more important. We’re drawn to businesses that give people a meaningful way to contribute.",
   },
   holdings: {
     heading: ["Holdings"],
