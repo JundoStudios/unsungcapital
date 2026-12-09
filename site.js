@@ -19,7 +19,7 @@ const sections = {
     opus: "Opus No. 3 / Measure",
     art: "Nested squares turn through forty-five degrees.",
     description: "We invest for the long term in businesses that reshape everyday habits and build products people come to rely on.",
-    followUp: "As people and technology evolve together and more of what we need becomes abundant, we look for businesses that give people meaningful ways to contribute.",
+    followUp: "As technology makes more of what we need abundant, finding purpose in life may become an even more important question. We’re drawn to businesses that give people meaningful ways to contribute.",
   },
   holdings: {
     heading: ["Holdings"],
