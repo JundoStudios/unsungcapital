@@ -12,14 +12,14 @@ const sections = {
     heading: ["Philosophy"],
     opus: "Opus No. 2 / Perspective",
     art: "Ellipses share a center and trace a circular envelope.",
-    description: "We believe judgment improves with time, careful observation and the willingness to change our minds.",
+    description: "We pay close attention, revise our assumptions as we learn, and let time test our judgment.",
   },
   mandate: {
     heading: ["Mandate"],
     opus: "Opus No. 3 / Measure",
     art: "Nested squares turn through forty-five degrees.",
-    description: "We invest for the long term in businesses that shape how people live. We look for products and services that change consumer habits and can become part of the infrastructure of daily life.",
-    followUp: "In a post-abundance world, as people and technology co-evolve, the question of what to work toward may grow more important. We’re drawn to businesses that give people a meaningful way to contribute.",
+    description: "We invest for the long term in businesses that reshape everyday habits and build products people come to rely on.",
+    followUp: "As technology makes more of what we need abundant, finding purpose in life may become an even more important question. We’re drawn to businesses that give people meaningful ways to contribute.",
   },
   holdings: {
     heading: ["Holdings"],
