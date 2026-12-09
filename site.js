@@ -84,14 +84,16 @@ function render(section) {
   motto.hidden = section !== "home";
 
   if (section === "holdings") {
-    const { investmentCount, categories, investmentRangeUsd } = config.portfolioStats;
+    const { investmentCount, categories, investmentRangeUsd, investmentStage } = config.portfolioStats;
     const countFormat = new Intl.NumberFormat("en-US");
     const usdFormat = new Intl.NumberFormat("en-US", {
-      style: "currency", currency: "USD", minimumFractionDigits: 0,
+      style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1,
     });
+    const range = investmentRangeUsd?.map(amount => usdFormat.format(amount).replace(/K$/, "k")).join("–");
+    const rangeWithStage = [range, investmentStage].filter(Boolean).join(" ");
     const metrics = [
       ["Number of investments", investmentCount == null ? "Pending" : countFormat.format(investmentCount)],
-      ["Investment range", investmentRangeUsd?.map(amount => usdFormat.format(amount)).join("–") || "Pending"],
+      ["Investment range", range ? rangeWithStage : "Pending"],
       ["Categories", categories.join(" · ") || "Pending"],
     ];
     const snapshot = document.createElement("dl");
