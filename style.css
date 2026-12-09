@@ -188,3 +188,36 @@ h1:focus { outline: none; }
     padding-top: 10px;
   }
 }
+
+#prior-investments {
+  width: min(100%, 780px);
+  margin: 20px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+#prior-investments h2 {
+  margin: 0 0 12px;
+  color: var(--sage);
+  font: 400 11px/1.5 var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.prior-investment-names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ivory);
+  font: 400 15px/1.5 var(--sans);
+}
+.prior-hackbright { text-transform: uppercase; letter-spacing: .04em; font-size: 12px; font-weight: 650; }
+.prior-pipe { font-weight: 600; letter-spacing: -.02em; }
+.prior-flex { font-weight: 750; }
+.prior-flex small { color: var(--sage); font-weight: 400; }
+.prior-onton { font-family: var(--serif); }
+.prior-treinta { font-weight: 650; }
+.prior-others { color: var(--sage); font-size: 13px; }
