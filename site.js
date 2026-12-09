@@ -1,0 +1,233 @@
+import { config } from "./config.js";
+import { inceptionLayers, renderArtwork } from "./artwork.js";
+
+const sections = {
+  home: {
+    heading: ["Curious beginnings.", "Lasting impact."],
+    opus: "Opus No. 1 / Inception",
+    description: "A private, independent investment outfit.",
+    art: "Golden rectangles expand and turn around a common center.",
+  },
+  philosophy: {
+    heading: ["Philosophy"],
+    opus: "Opus No. 2 / Perspective",
+    art: "Ellipses share a center and trace a circular envelope.",
+    description: "We believe judgment improves with time, careful observation and the willingness to change our minds.",
+  },
+  mandate: {
+    heading: ["Mandate"],
+    opus: "Opus No. 3 / Measure",
+    art: "Nested squares turn through forty-five degrees.",
+    description: "We invest for the long term in businesses that shape how people live. We look for products and services that change consumer habits and can become part of the infrastructure of daily life.",
+    followUp: "In a post-abundance world, as people and technology co-evolve, the question of what to work toward may grow more important. We’re drawn to businesses that give people a meaningful way to contribute. The purpose they make tangible can become a Schelling point, giving people a shared aim they can act on without prior agreement.",
+  },
+  holdings: {
+    heading: ["Holdings"],
+    opus: "Opus No. 4 / Constellation",
+    art: "Overlapping circles form a ring around a common point.",
+  },
+  "get-in-touch": {
+    heading: ["Get in touch"],
+    opus: "Opus No. 5 / Exchange",
+    art: "Mirrored curves converge and cross at a common point.",
+    description: "Tell us what you’re building or what you’d like to discuss.",
+  },
+};
+
+const panel = document.querySelector(".panel");
+const links = [...document.querySelectorAll(".header a")];
+const heading = document.querySelector("#heading");
+const description = document.querySelector("#description");
+const followUp = document.querySelector("#follow-up");
+const details = document.querySelector("#details");
+const contactForm = document.querySelector("#contact-form");
+const contactStatus = document.querySelector("#contact-status");
+const submitButton = contactForm.querySelector("button");
+const art = document.querySelector("#art");
+const entranceAngles = { home: -7, philosophy: 5, mandate: -5, holdings: 6, "get-in-touch": -4 };
+let artworkEntrance;
+const geometry = document.querySelector("#geometry");
+const layers = document.querySelector("#layers");
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const motto = document.querySelector("#motto");
+let currentSection;
+let transition;
+let version = 0;
+let layerCount = inceptionLayers(config.foundingDate);
+
+document.querySelector("#established").textContent = `EST. ${config.foundingDate.slice(0, 4)}`;
+
+function route() {
+  const section = location.hash.slice(1);
+  if (section === "correspondence") return "get-in-touch";
+  return Object.hasOwn(sections, section) ? section : "home";
+}
+
+function draw(section) {
+  renderArtwork(geometry, section, layerCount);
+  layers.textContent = section === "home" ? `${layerCount} layers` : "";
+}
+
+function render(section) {
+  const data = sections[section];
+  currentSection = section;
+  heading.textContent = data.heading[0];
+  if (data.heading.length === 2) heading.append(document.createElement("br"), data.heading[1]);
+  details.replaceChildren();
+  details.hidden = true;
+  description.hidden = section === "holdings";
+  contactForm.hidden = section !== "get-in-touch";
+  panel.classList.toggle("contact-panel", section === "get-in-touch");
+
+  description.textContent = data.description ?? "";
+  followUp.textContent = data.followUp ?? "";
+  followUp.hidden = !data.followUp;
+  motto.hidden = section !== "home";
+
+  if (section === "holdings") {
+    const { investmentCount, categories, averageInvestmentUsd } = config.portfolioStats;
+    const countFormat = new Intl.NumberFormat("en-US");
+    const usdFormat = new Intl.NumberFormat("en-US", {
+      style: "currency", currency: "USD", minimumFractionDigits: 0,
+    });
+    const metrics = [
+      ["Number of investments", investmentCount == null ? "Pending" : countFormat.format(investmentCount)],
+      ["Average investment", averageInvestmentUsd == null ? "Pending" : usdFormat.format(averageInvestmentUsd)],
+      ["Categories", categories.join(" · ") || "Pending"],
+    ];
+    const snapshot = document.createElement("dl");
+    snapshot.className = "portfolio-stats";
+    for (const [label, value] of metrics) {
+      const metric = document.createElement("div");
+      const term = document.createElement("dt");
+      const definition = document.createElement("dd");
+      term.textContent = label;
+      definition.textContent = value;
+      metric.append(term, definition);
+      snapshot.append(metric);
+    }
+    details.append(snapshot);
+    details.hidden = false;
+  }
+
+  if (section === "holdings" && config.holdings.length) {
+    const list = document.createElement("ul");
+    for (const holding of config.holdings) {
+      const item = document.createElement("li");
+      item.textContent = holding;
+      list.append(item);
+    }
+    details.append(list);
+  }
+
+  document.querySelector("#opus").textContent = data.opus;
+  document.querySelector("#art-title").textContent = `${data.opus}. ${data.art}`;
+  document.title = section === "home" ? "UNSUNG CAPITAL" : `${data.heading[0]} · UNSUNG CAPITAL`;
+  for (const link of links) {
+    if (link.hash === "#" + section) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  draw(section);
+
+  artworkEntrance?.cancel();
+  if (!motion.matches) {
+    artworkEntrance = art.animate(
+      [{ transform: `rotate(${entranceAngles[section]}deg) scale(.96)`, opacity: .6 },
+       { transform: "none", opacity: 1 }],
+      { duration: 3800, easing: "cubic-bezier(.18, .65, .28, 1)" },
+    );
+  }
+}
+
+async function fade(from, to) {
+  transition = panel.animate([{ opacity: from }, { opacity: to }], {
+    duration: 450,
+    easing: "ease-in-out",
+    fill: "both",
+  });
+  try {
+    await transition.finished;
+  } catch {
+    // Navigation or a motion preference change superseded this animation.
+  }
+}
+
+async function navigate(section, source) {
+  const request = ++version;
+  const opacity = Number(getComputedStyle(panel).opacity);
+  transition?.cancel();
+  if (section !== currentSection) {
+    if (!motion.matches) await fade(opacity, 0);
+    if (request !== version) return;
+    transition?.cancel();
+    render(section);
+    if (source && document.activeElement === source) heading.focus({ preventScroll: true });
+    if (!motion.matches) await fade(0, 1);
+  } else if (!motion.matches && opacity < 1) {
+    await fade(opacity, 1);
+  }
+  if (request === version) transition?.cancel();
+}
+
+render(route());
+if (currentSection === "holdings" && !motion.matches) {
+  // Complete the entrance even when Holdings is opened directly from a link.
+  fade(0, 1);
+  const entrance = transition;
+  entrance.finished.then(() => entrance.cancel(), () => {});
+}
+
+for (const link of links) {
+  link.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    navigate(route(), link);
+  });
+}
+
+addEventListener("hashchange", () => navigate(route()));
+motion.addEventListener("change", () => {
+  if (motion.matches) artworkEntrance?.cancel();
+  navigate(route());
+});
+
+function refreshAnniversary() {
+  const updatedCount = inceptionLayers(config.foundingDate);
+  if (updatedCount === layerCount) return;
+  layerCount = updatedCount;
+  if (currentSection === "home") draw("home");
+}
+setInterval(refreshAnniversary, 60_000);
+document.addEventListener("visibilitychange", refreshAnniversary);
+
+contactForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (submitButton.disabled) return;
+
+  const payload = Object.fromEntries(new FormData(contactForm));
+  submitButton.disabled = true;
+  contactStatus.textContent = "Sending…";
+  try {
+    const response = await fetch(contactForm.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(15000),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.received) {
+      contactStatus.textContent = result.error || "Your message could not be sent. Please try again.";
+      return;
+    }
+    for (const [name, value] of Object.entries(payload)) {
+      const field = contactForm.elements.namedItem(name);
+      if (field.value === value) field.value = "";
+    }
+    contactStatus.textContent = "Your message has been received.";
+  } catch {
+    contactStatus.textContent = "We could not confirm receipt. Please try again.";
+  } finally {
+    submitButton.disabled = false;
+  }
+});

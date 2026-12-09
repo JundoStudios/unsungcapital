@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111C19">
+  <meta name="description" content="UNSUNG CAPITAL is a privately held, long-term investment and holding company.">
+  <title>UNSUNG CAPITAL</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header shell">
+    <a class="wordmark" href="#home" aria-label="Unsung Capital, home">
+      <img src="assets/mark.svg" alt="" width="25" height="25">
+      <span>UNSUNG CAPITAL</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#mandate">Mandate</a>
+      <a href="#holdings">Holdings</a>
+      <a href="#get-in-touch">Get in touch</a>
+    </nav>
+  </header>
+
+  <main class="main shell" id="content">
+    <article class="panel" aria-labelledby="heading">
+      <figure class="plate">
+        <div class="art-frame">
+          <svg id="art" viewBox="0 0 480 408" role="img" aria-labelledby="art-title">
+            <title id="art-title">Expanding golden rectangles rotating around a common center</title>
+            <g id="geometry" transform="translate(240 204)"></g>
+          </svg>
+        </div>
+        <figcaption class="visually-hidden">
+          <span id="opus">Opus No. 1 <span class="caption-separator">/</span> Inception</span>
+          <span id="layers">45 layers</span>
+        </figcaption>
+      </figure>
+      <div class="copy">
+        <h1 id="heading" tabindex="-1">Curious beginnings.<br>Lasting impact.</h1>
+        <p id="description" class="description">A private, independent investment outfit.</p>
+        <p id="follow-up" class="description" hidden></p>
+        <p id="motto" class="motto">CAPITAL <span>·</span> KNOWLEDGE <span>·</span> TIME</p>
+        <div id="details" hidden></div>
+        <form id="contact-form" action="/api/messages" method="post" hidden>
+          <label>Name <input name="name" autocomplete="name" required maxlength="120"></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          <label class="message-field">Message <textarea name="message" rows="4" required maxlength="5000"></textarea></label>
+          <button type="submit">Send message</button>
+          <p id="contact-status" role="status"></p>
+        </form>
+        <noscript>
+          <p>UNSUNG CAPITAL is a privately held, long-term investment and holding company. Enable JavaScript to explore the artwork and sections.</p>
+        </noscript>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer shell">
+    <span id="established">EST. 2027</span>
+  </footer>
+  <script type="module" src="site.js"></script>
+</body>
+</html>
