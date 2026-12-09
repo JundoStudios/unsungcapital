@@ -18,8 +18,7 @@ const sections = {
     heading: ["Mandate"],
     opus: "Opus No. 3 / Measure",
     art: "Nested squares turn through forty-five degrees.",
-    description: "We invest for the long term in businesses that reshape everyday habits and build products people come to rely on.",
-    followUp: "As technology makes more of what we need abundant, finding purpose in life may become an even more important question. We’re drawn to businesses that give people meaningful ways to contribute.",
+    description: "We invest for the long term in businesses that change everyday habits for the better and help people find a greater sense of purpose.",
   },
   holdings: {
     heading: ["Holdings"],
