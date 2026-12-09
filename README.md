@@ -17,7 +17,7 @@ Open http://localhost:3000/. Use the included server to enable message submissio
 Edit `config.js` before publication.
 
 - `foundingDate` uses `YYYY-MM-DD`. The provisional value is January 1, 2027. The footer uses its year. Inception starts with 45 layers and adds one at midnight UTC on each completed anniversary. A February 29 founding observes March 1 in other years.
-- `portfolioStats` sets the published investment count, category names and average investment in US dollars. Use `null` for a figure that is pending confirmation.
+- `portfolioStats` sets the published investment count, category names and investment range in US dollars. Set `investmentRangeUsd` to `[minimum, maximum]`. Use `null` for a figure that is pending confirmation.
 - `holdings` is an optional array of publicly approved company names.
 
 Review the section copy in `site.js`. If the founding year changes, update the fallback year in `index.html` for visitors with JavaScript disabled.
