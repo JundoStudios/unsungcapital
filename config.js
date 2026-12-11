@@ -3,7 +3,7 @@ export const config = {
   foundingDate: "2027-01-01",
   portfolioStats: {
     investmentCount: null,
-    categories: ["Fintech", "Consumer AI", "Real estate", "Deep Tech", "AgeTech"],
+    categories: ["Fintech", "Consumer AI", "Deep Tech", "AgeTech", "Real estate"],
     investmentRangeUsd: [50_000, 250_000],
     investmentStage: "early stage",
   },
