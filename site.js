@@ -54,8 +54,6 @@ let transition;
 let version = 0;
 let layerCount = inceptionLayers(config.foundingDate);
 
-document.querySelector("#established").textContent = `EST. ${config.foundingDate.slice(0, 4)}`;
-
 function route() {
   const section = location.hash.slice(1);
   if (section === "correspondence") return "get-in-touch";

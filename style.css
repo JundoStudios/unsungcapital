@@ -21,7 +21,7 @@ body {
   margin: 0;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   background: var(--ground);
   color: var(--ivory);
   font: 400 1rem var(--serif);
@@ -93,16 +93,6 @@ h1:focus { outline: none; }
 }
 #details { margin-top: 12px; overflow-wrap: anywhere; }
 #details ul { list-style: none; padding: 0; margin: 0; }
-.footer {
-  min-height: clamp(58px, 8.1svh, 128px);
-  border-top: 1px solid var(--rule);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--sage);
-  font: 400 clamp(10px, 1.52svh, 21px)/1.4 var(--sans);
-  letter-spacing: .045em;
-}
 
 .visually-hidden {
   position: absolute;
