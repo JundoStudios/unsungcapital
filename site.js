@@ -38,6 +38,7 @@ const links = [...document.querySelectorAll(".header a")];
 const heading = document.querySelector("#heading");
 const description = document.querySelector("#description");
 const followUp = document.querySelector("#follow-up");
+const directInvestmentsHeading = document.querySelector("#direct-investments-heading");
 const fundInvestments = document.querySelector("#fund-investments");
 const details = document.querySelector("#details");
 const contactForm = document.querySelector("#contact-form");
@@ -79,6 +80,7 @@ function render(section) {
   panel.classList.toggle("contact-panel", section === "get-in-touch");
 
   description.textContent = data.description ?? "";
+  if (directInvestmentsHeading) directInvestmentsHeading.hidden = section !== "mandate";
   if (fundInvestments) fundInvestments.hidden = section !== "mandate";
   followUp.textContent = data.followUp ?? "";
   followUp.hidden = !data.followUp;
