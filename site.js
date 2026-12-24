@@ -5,7 +5,7 @@ const sections = {
   home: {
     heading: ["Curious beginnings.", "Lasting impact."],
     opus: "Opus No. 1 / Inception",
-    description: "A private, independent investment outfit.",
+    description: "Private investments",
     art: "Golden rectangles expand and turn around a common center.",
   },
   philosophy: {
