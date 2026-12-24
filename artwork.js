@@ -129,9 +129,24 @@ function ouroboros(group, layerCount, scale) {
   });
   morphAttribute(eye, "opacity", 1, animations);
   morphAttribute(mouth, "opacity", .8, animations);
-  group.replaceChildren(...contours, mouth, eye, shape("circle", { class: "center", r: 2.55 / scale }));
+  const serpent = shape("g", {});
+  const rotation = shape("animateTransform", {
+    attributeName: "transform",
+    type: "rotate",
+    from: 0,
+    to: 24,
+    begin: "indefinite",
+    dur: "3.6s",
+    fill: "freeze",
+    calcMode: "spline",
+    keyTimes: "0;1",
+    keySplines: ".42 0 .58 1",
+  });
+  serpent.append(...contours, mouth, eye, rotation);
+  group.replaceChildren(serpent, shape("circle", { class: "center", r: 2.55 / scale }));
 
   for (const animation of animations) animation.beginElementAt(MORPH_DELAY);
+  rotation.beginElementAt(MORPH_DELAY + MORPH_DURATION);
 }
 
 function ellipses() {
