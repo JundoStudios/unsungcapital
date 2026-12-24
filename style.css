@@ -185,6 +185,9 @@ h1:focus { outline: none; }
   padding-top: 16px;
   border-top: 1px solid var(--rule);
 }
+#fund-investments { margin-top: 26px; }
+#fund-investments p { margin-top: 0; }
+#fund-investments h2,
 #prior-investments h2 {
   margin: 0 0 12px;
   color: var(--sage);
