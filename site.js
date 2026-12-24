@@ -1,5 +1,5 @@
 import { config } from "./config.js";
-import { inceptionLayers, renderArtwork } from "./artwork.js";
+import { inceptionLayers, renderArtwork } from "./artwork.js?v=3";
 
 const sections = {
   home: {
@@ -63,7 +63,14 @@ function route() {
 }
 
 function draw(section) {
-  renderArtwork(geometry, section, layerCount);
+  renderArtwork(geometry, section, layerCount, !motion.matches);
+  if (section === "home") {
+    const title = document.querySelector("#art-title");
+    title.textContent = `${sections.home.opus}. ${sections.home.art}`;
+    geometry.querySelector("animate")?.addEventListener("endEvent", () => {
+      title.textContent = "Ouroboros. A serpent curled into a ring with its tail at its mouth.";
+    }, { once: true });
+  }
   layers.textContent = section === "home" ? `${layerCount} layers` : "";
 }
 
@@ -137,7 +144,7 @@ function render(section) {
   draw(section);
 
   artworkEntrance?.cancel();
-  if (!motion.matches) {
+  if (section !== "home" && !motion.matches) {
     artworkEntrance = art.animate(
       [{ transform: `rotate(${entranceAngles[section]}deg) scale(.96)`, opacity: .6 },
        { transform: "none", opacity: 1 }],
@@ -196,6 +203,7 @@ for (const link of links) {
 addEventListener("hashchange", () => navigate(route()));
 motion.addEventListener("change", () => {
   if (motion.matches) artworkEntrance?.cancel();
+  if (currentSection === "home") draw("home");
   navigate(route());
 });
 
