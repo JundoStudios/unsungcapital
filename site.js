@@ -18,7 +18,7 @@ const sections = {
     heading: ["Mandate"],
     opus: "Opus No. 3 / Measure",
     art: "Nested squares turn through forty-five degrees.",
-    description: "We invest for the long term in businesses that change everyday habits for the better and help people find a greater sense of purpose.",
+    description: "We back founders at the earliest stages, typically pre-seed and seed, when capital can help turn an idea into a business. We invest for the long term and aim to participate in follow-on rounds as companies grow. We look for businesses that improve everyday habits and help people find a greater sense of purpose.",
   },
   holdings: {
     heading: ["Holdings"],
