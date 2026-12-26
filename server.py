@@ -10,7 +10,9 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC_FILES = {
@@ -64,6 +66,41 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def notify_contact_inbox(self, name, email, message):
+        api_key = os.environ.get("RESEND_API_KEY", "").strip()
+        sender = os.environ.get("CONTACT_EMAIL_FROM", "").strip()
+        recipient = os.environ.get("CONTACT_EMAIL_TO", "").strip()
+        if not all((api_key, sender, recipient)):
+            if any((api_key, sender, recipient)):
+                self.log_error("Contact email configuration is incomplete")
+            return
+
+        payload = {
+            "from": sender,
+            "to": [recipient],
+            "reply_to": email,
+            "subject": "New Unsung Capital website inquiry",
+            "text": f"Name: {name}\nEmail: {email}\n\n{message}",
+        }
+        request = Request(
+            "https://api.resend.com/emails",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+                "User-Agent": "UnsungCapital-Contact/1.0",
+            },
+            method="POST",
+        )
+        try:
+            with urlopen(request, timeout=5):
+                pass
+        except HTTPError as error:
+            error.close()
+            self.log_error("Contact email rejected by Resend (HTTP %s)", error.code)
+        except (OSError, ValueError):
+            self.log_error("Contact email request to Resend failed")
+
     def do_POST(self):
         if urlsplit(self.path).path != "/api/messages":
             self.send_error(HTTPStatus.NOT_FOUND)
@@ -105,6 +142,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.log_error("Could not save contact message: %s", error)
             self.json_response(503, {"error": "The message could not be saved. Please try again."})
             return
+        self.notify_contact_inbox(name, email, message)
         self.json_response(201, {"received": True})
 
 
