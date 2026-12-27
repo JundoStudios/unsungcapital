@@ -118,6 +118,17 @@ h1:focus { outline: none; }
   .main { padding-bottom: 24px; }
 }
 
+#art-motion {
+  min-height: 28px;
+  color: var(--sage);
+  background: transparent;
+  border: 0;
+  padding: 4px 8px;
+  cursor: pointer;
+  font: 400 11px/1.4 var(--sans);
+}
+#art-motion:hover { color: var(--ivory); }
+#art-motion:focus-visible { outline: 1px solid var(--ivory); }
 .contact-panel .art-frame { height: clamp(145px, 24svh, 340px); }
 .contact-panel .copy { margin-top: clamp(10px, 1.5svh, 24px); }
 #contact-form:not([hidden]) {

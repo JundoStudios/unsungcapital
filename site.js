@@ -1,5 +1,5 @@
 import { config } from "./config.js";
-import { inceptionLayers, renderArtwork } from "./artwork.js?v=3";
+import { inceptionLayers, renderArtwork } from "./artwork.js?v=7";
 
 const sections = {
   home: {
@@ -28,8 +28,8 @@ const sections = {
   "get-in-touch": {
     heading: ["Get in touch"],
     opus: "Opus No. 5 / Exchange",
-    art: "Mirrored curves converge and cross at a common point.",
-    description: "Tell us what you’re building or what you’d like to discuss.",
+    art: "An ouroboros, a serpent curled into a ring with its tail at its mouth.",
+    description: "re-invention of everything",
   },
 };
 
@@ -45,7 +45,17 @@ const contactForm = document.querySelector("#contact-form");
 const contactStatus = document.querySelector("#contact-status");
 const submitButton = contactForm.querySelector("button");
 const art = document.querySelector("#art");
-const entranceAngles = { home: -7, philosophy: 5, mandate: -5, holdings: 6, "get-in-touch": -4 };
+const artMotion = document.querySelector("#art-motion");
+artMotion?.addEventListener("click", () => {
+  if (art.animationsPaused()) {
+    art.unpauseAnimations();
+    artMotion.textContent = "Pause animation";
+  } else {
+    art.pauseAnimations();
+    artMotion.textContent = "Resume animation";
+  }
+});
+const entranceAngles = { philosophy: 5, mandate: -5, holdings: 6 };
 let artworkEntrance;
 const geometry = document.querySelector("#geometry");
 const layers = document.querySelector("#layers");
@@ -63,7 +73,12 @@ function route() {
 }
 
 function draw(section) {
+  if (art.animationsPaused?.()) art.unpauseAnimations();
   renderArtwork(geometry, section, layerCount, !motion.matches);
+  if (artMotion) {
+    artMotion.hidden = section !== "get-in-touch" || !geometry.querySelector("animateTransform");
+    artMotion.textContent = "Pause animation";
+  }
   if (section === "home") {
     const title = document.querySelector("#art-title");
     title.textContent = `${sections.home.opus}. ${sections.home.art}`;
@@ -144,7 +159,7 @@ function render(section) {
   draw(section);
 
   artworkEntrance?.cancel();
-  if (section !== "home" && !motion.matches) {
+  if (section in entranceAngles && !motion.matches) {
     artworkEntrance = art.animate(
       [{ transform: `rotate(${entranceAngles[section]}deg) scale(.96)`, opacity: .6 },
        { transform: "none", opacity: 1 }],
@@ -203,7 +218,7 @@ for (const link of links) {
 addEventListener("hashchange", () => navigate(route()));
 motion.addEventListener("change", () => {
   if (motion.matches) artworkEntrance?.cancel();
-  if (currentSection === "home") draw("home");
+  if (currentSection === "home" || currentSection === "get-in-touch") draw(currentSection);
   navigate(route());
 });
 
