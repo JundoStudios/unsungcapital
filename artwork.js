@@ -127,7 +127,7 @@ function ouroboros(group, layerCount, scale) {
     attributeName: "transform",
     type: "rotate",
     from: 0,
-    to: 24,
+    to: -24,
     begin: "indefinite",
     dur: "3.6s",
     fill: "freeze",

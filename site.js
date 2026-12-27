@@ -1,5 +1,5 @@
 import { config } from "./config.js";
-import { inceptionLayers, renderArtwork } from "./artwork.js?v=7";
+import { inceptionLayers, renderArtwork } from "./artwork.js?v=8";
 
 const sections = {
   home: {
