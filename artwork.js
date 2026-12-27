@@ -227,6 +227,20 @@ function contactOuroboros(group, animate) {
     loopPath(mouth, jaws);
   }
   serpent.append(...contours, mouth, eye);
+  if (animate) {
+    const rotation = shape("animateTransform", {
+      attributeName: "transform",
+      type: "rotate",
+      from: 0,
+      to: 360,
+      additive: "sum",
+      begin: "indefinite",
+      dur: "16s",
+      repeatCount: "indefinite",
+    });
+    serpent.append(rotation);
+    animations.push(rotation);
+  }
   group.replaceChildren(serpent, shape("circle", { class: "center", r: 2 }));
   for (const animation of animations) animation.beginElementAt(0);
 }
