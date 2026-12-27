@@ -78,13 +78,13 @@ function serpentWidth(position) {
   return 0;
 }
 
-function serpentOutline(weight, scale) {
+function serpentOutline(weight, scale, tailGap) {
   const sides = OUTLINE_POINTS / 2;
   return Array.from({ length: OUTLINE_POINTS }, (_, index) => {
     const outer = index < sides;
     const step = outer ? index : OUTLINE_POINTS - 1 - index;
     const position = step / (sides - 1);
-    const angle = -Math.PI / 2 + (TURN - .018) * position;
+    const angle = -Math.PI / 2 + (TURN - .018) * position - (tailGap ?? 0) * position ** 8;
     const offset = serpentWidth(position) * weight * (outer ? 1 : -1);
     const radius = 138 + offset;
     return [Math.cos(angle) * radius / scale, Math.sin(angle) * radius / scale];
@@ -119,14 +119,7 @@ function ouroboros(group, layerCount, scale) {
     return path;
   });
 
-  const eye = shape("circle", {
-    cx: 15 / scale, cy: -143 / scale, r: 2.6 / scale,
-    class: "center", opacity: 0,
-  });
-  const mouth = shape("path", {
-    d: "M0," + (-138 / scale) + "L" + (11 / scale) + "," + (-138 / scale),
-    opacity: 0,
-  });
+  const { eye, mouth } = serpentDetails(scale, 0);
   morphAttribute(eye, "opacity", 1, animations);
   morphAttribute(mouth, "opacity", .8, animations);
   const serpent = shape("g", {});
@@ -174,25 +167,60 @@ function orbits() {
   });
 }
 
-function waves() {
-  return Array.from({ length: 25 }, (_, index) => {
-    const offset = (index - 12) * 6;
-    return shape("path", {
-      d: `M -186 ${offset} C -87 ${offset - 97}, 87 ${97 - offset}, 186 ${-offset}`,
-      opacity: .52,
-    });
+function serpentDetails(scale, opacity) {
+  const eye = shape("circle", {
+    cx: 15 / scale, cy: -143 / scale, r: 2.6 / scale,
+    class: "center", opacity,
   });
+  const mouth = shape("path", {
+    d: "M0," + (-138 / scale) + "L" + (11 / scale) + "," + (-138 / scale),
+    opacity: opacity * .8,
+  });
+  return { eye, mouth };
 }
 
-const plots = { home: rectangles, philosophy: ellipses, mandate: squares, holdings: orbits, "get-in-touch": waves };
+function contactOuroboros(group, animate) {
+  const animations = [];
+  const outlineCount = 10;
+  const openGap = .38;
+  // The settled tail extends past the outline of the snout into the jaw.
+  const closedGap = -.055;
+  const serpent = shape("g", { transform: "scale(.76)" });
+  const contours = Array.from({ length: outlineCount }, (_, index) => {
+    const weight = .08 + .92 * index / (outlineCount - 1);
+    const path = shape("path", {
+      d: pathData(serpentOutline(weight, 1, animate ? openGap : closedGap)),
+      opacity: index === outlineCount - 1 ? .9 : .46,
+      "stroke-linejoin": "round",
+    });
+    if (animate) morphAttribute(path, "d", pathData(serpentOutline(weight, 1, closedGap)), animations);
+    return path;
+  });
+  const { eye, mouth } = serpentDetails(1, 1);
+  if (animate) {
+    const closedMouth = mouth.getAttribute("d");
+    mouth.setAttribute("d", "M0,-133L11,-138");
+    morphAttribute(mouth, "d", closedMouth, animations);
+  }
+  serpent.append(...contours, mouth, eye);
+  group.replaceChildren(serpent, shape("circle", { class: "center", r: 2 }));
+  for (const animation of animations) animation.beginElementAt(.45);
+}
 
-export function renderArtwork(group, section, layerCount, animateHome = false) {
+const plots = { home: rectangles, philosophy: ellipses, mandate: squares, holdings: orbits };
+
+export function renderArtwork(group, section, layerCount, animate = false) {
   // Keep the original geometry and fit the growing plate in the same viewport.
   const scale = section === "home" && layerCount > 45
     ? 381 / (46 + 335 * (layerCount - 1) / 44)
     : 1;
   group.setAttribute("transform", `translate(240 204) scale(${scale})`);
-  if (section === "home" && animateHome && typeof shape("animate", {}).beginElementAt === "function") {
+  const canAnimate = animate && typeof shape("animate", {}).beginElementAt === "function";
+  if (section === "get-in-touch") {
+    contactOuroboros(group, canAnimate);
+    return;
+  }
+  if (section === "home" && canAnimate) {
     ouroboros(group, layerCount, scale);
     return;
   }
