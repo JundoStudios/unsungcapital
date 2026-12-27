@@ -78,7 +78,7 @@ function serpentWidth(position) {
   return 0;
 }
 
-function serpentOutline(weight, scale, tailGap = 0, ripplePhase) {
+function serpentOutline(weight, scale, tailGap = 0) {
   const sides = OUTLINE_POINTS / 2;
   return Array.from({ length: OUTLINE_POINTS }, (_, index) => {
     const outer = index < sides;
@@ -86,9 +86,7 @@ function serpentOutline(weight, scale, tailGap = 0, ripplePhase) {
     const position = step / (sides - 1);
     const angle = -Math.PI / 2 + (TURN - .018) * position - tailGap * position ** 8;
     const offset = serpentWidth(position) * weight * (outer ? 1 : -1);
-    const ripple = ripplePhase === undefined ? 0
-      : 4 * Math.sin(TURN * position * 2 - ripplePhase) * Math.sin(Math.PI * position) ** 2;
-    const radius = 138 + offset + ripple;
+    const radius = 138 + offset;
     return [Math.cos(angle) * radius / scale, Math.sin(angle) * radius / scale];
   });
 }
@@ -182,67 +180,33 @@ function serpentDetails(scale, opacity) {
 }
 
 function contactOuroboros(group, animate) {
-  const animations = [];
   const outlineCount = 10;
   const serpent = shape("g", { transform: "scale(.76)" });
-  // Open, draw in the tail, bite, then release. The last frame repeats the first.
-  const frames = [
-    { gap: .22, phase: 0, jaw: -132 },
-    { gap: .29, phase: 1.1, jaw: -130 },
-    { gap: -.07, phase: 2.7, jaw: -131 },
-    { gap: -.09, phase: 4.1, jaw: -138 },
-    { gap: -.035, phase: 5, jaw: -138 },
-  ];
-  frames.push(frames[0]);
-
-  function loopPath(path, values) {
-    const animation = shape("animate", {
-      attributeName: "d", values: values.join(";"), begin: "indefinite",
-      dur: "4.6s", repeatCount: "indefinite",
-      calcMode: "spline", keyTimes: "0;.18;.42;.55;.72;1",
-      keySplines: Array(5).fill(".33 .15 .67 .85").join(";"),
-    });
-    path.append(animation);
-    animations.push(animation);
-  }
-
   const contours = Array.from({ length: outlineCount }, (_, index) => {
     const weight = .08 + .92 * index / (outlineCount - 1);
-    const path = shape("path", {
+    return shape("path", {
       d: pathData(serpentOutline(weight, 1, -.055)),
       opacity: index === outlineCount - 1 ? .9 : .46,
       "stroke-linejoin": "round",
     });
-    if (animate) {
-      const outlines = frames.map(({ gap, phase }) => pathData(serpentOutline(weight, 1, gap, phase)));
-      path.setAttribute("d", outlines[0]);
-      loopPath(path, outlines);
-    }
-    return path;
   });
   const { eye, mouth } = serpentDetails(1, 1);
-  if (animate) {
-    const jaws = frames.map(({ jaw }) => `M0,${jaw}L11,-138`);
-    mouth.setAttribute("d", jaws[0]);
-    loopPath(mouth, jaws);
-  }
   serpent.append(...contours, mouth, eye);
+  group.replaceChildren(serpent, shape("circle", { class: "center", r: 2 }));
   if (animate) {
     const rotation = shape("animateTransform", {
       attributeName: "transform",
       type: "rotate",
       from: 0,
-      to: 360,
+      to: -360,
       additive: "sum",
       begin: "indefinite",
       dur: "16s",
       repeatCount: "indefinite",
     });
     serpent.append(rotation);
-    animations.push(rotation);
+    rotation.beginElementAt(0);
   }
-  group.replaceChildren(serpent, shape("circle", { class: "center", r: 2 }));
-  for (const animation of animations) animation.beginElementAt(0);
 }
 
 const plots = { home: rectangles, philosophy: ellipses, mandate: squares, holdings: orbits };

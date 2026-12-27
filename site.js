@@ -1,5 +1,5 @@
 import { config } from "./config.js";
-import { inceptionLayers, renderArtwork } from "./artwork.js?v=6";
+import { inceptionLayers, renderArtwork } from "./artwork.js?v=7";
 
 const sections = {
   home: {
@@ -76,7 +76,7 @@ function draw(section) {
   if (art.animationsPaused?.()) art.unpauseAnimations();
   renderArtwork(geometry, section, layerCount, !motion.matches);
   if (artMotion) {
-    artMotion.hidden = section !== "get-in-touch" || !geometry.querySelector("animate");
+    artMotion.hidden = section !== "get-in-touch" || !geometry.querySelector("animateTransform");
     artMotion.textContent = "Pause animation";
   }
   if (section === "home") {
