@@ -1,5 +1,5 @@
 import { config } from "./config.js";
-import { inceptionLayers, renderArtwork } from "./artwork.js?v=4";
+import { inceptionLayers, renderArtwork } from "./artwork.js?v=5";
 
 const sections = {
   home: {
@@ -45,6 +45,16 @@ const contactForm = document.querySelector("#contact-form");
 const contactStatus = document.querySelector("#contact-status");
 const submitButton = contactForm.querySelector("button");
 const art = document.querySelector("#art");
+const artMotion = document.querySelector("#art-motion");
+artMotion?.addEventListener("click", () => {
+  if (art.animationsPaused()) {
+    art.unpauseAnimations();
+    artMotion.textContent = "Pause animation";
+  } else {
+    art.pauseAnimations();
+    artMotion.textContent = "Resume animation";
+  }
+});
 const entranceAngles = { philosophy: 5, mandate: -5, holdings: 6 };
 let artworkEntrance;
 const geometry = document.querySelector("#geometry");
@@ -63,7 +73,12 @@ function route() {
 }
 
 function draw(section) {
+  if (art.animationsPaused?.()) art.unpauseAnimations();
   renderArtwork(geometry, section, layerCount, !motion.matches);
+  if (artMotion) {
+    artMotion.hidden = section !== "get-in-touch" || !geometry.querySelector("animate");
+    artMotion.textContent = "Pause animation";
+  }
   if (section === "home") {
     const title = document.querySelector("#art-title");
     title.textContent = `${sections.home.opus}. ${sections.home.art}`;
