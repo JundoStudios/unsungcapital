@@ -104,6 +104,19 @@ function morphAttribute(element, attributeName, to, animations) {
   animations.push(animation);
 }
 
+function serpentRotation() {
+  return shape("animateTransform", {
+    attributeName: "transform",
+    type: "rotate",
+    from: 0,
+    to: -360,
+    additive: "sum",
+    begin: "indefinite",
+    dur: "16s",
+    repeatCount: "indefinite",
+  });
+}
+
 function ouroboros(group, layerCount, scale) {
   const animations = [];
   const contours = rectangles(layerCount).map((rectangle, index) => {
@@ -123,18 +136,7 @@ function ouroboros(group, layerCount, scale) {
   morphAttribute(eye, "opacity", 1, animations);
   morphAttribute(mouth, "opacity", .8, animations);
   const serpent = shape("g", {});
-  const rotation = shape("animateTransform", {
-    attributeName: "transform",
-    type: "rotate",
-    from: 0,
-    to: 24,
-    begin: "indefinite",
-    dur: "3.6s",
-    fill: "freeze",
-    calcMode: "spline",
-    keyTimes: "0;1",
-    keySplines: ".42 0 .58 1",
-  });
+  const rotation = serpentRotation();
   serpent.append(...contours, mouth, eye, rotation);
   group.replaceChildren(serpent, shape("circle", { class: "center", r: 2.55 / scale }));
 
@@ -194,16 +196,7 @@ function contactOuroboros(group, animate) {
   serpent.append(...contours, mouth, eye);
   group.replaceChildren(serpent, shape("circle", { class: "center", r: 2 }));
   if (animate) {
-    const rotation = shape("animateTransform", {
-      attributeName: "transform",
-      type: "rotate",
-      from: 0,
-      to: -360,
-      additive: "sum",
-      begin: "indefinite",
-      dur: "16s",
-      repeatCount: "indefinite",
-    });
+    const rotation = serpentRotation();
     serpent.append(rotation);
     rotation.beginElementAt(0);
   }
